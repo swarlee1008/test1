@@ -139,9 +139,12 @@ if selected_assets:
             
         if news_list:
             for n in news_list:
-                title = n.get('title', '제목 없음')
-                link = n.get('link', '#')
-                publisher = n.get('publisher', '알 수 없음')
+                # yfinance 뉴스 구조: n['content']['title'], n['content']['canonicalUrl']...
+                content = n.get('content', n) # 중첩 구조 대비
+                title = content.get('title', '제목 없음')
+                link = content.get('canonicalUrl', {}).get('url', n.get('link', '#'))
+                publisher = content.get('provider', {}).get('displayName', '알 수 없음')
+                
                 # 간단한 리스트 형태로 표시
                 st.markdown(f"🔗 [{title}]({link})  \n`출처: {publisher}`")
         else:

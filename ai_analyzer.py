@@ -8,7 +8,8 @@ class MarketAIAnalyzer:
         self.api_key = api_key or os.getenv("GEMINI_API_KEY")
         if self.api_key:
             genai.configure(api_key=self.api_key)
-            self.model = genai.GenerativeModel('gemini-2.0-flash') # Using latest fast model
+            # Use gemini-1.5-flash for better free tier availability
+            self.model = genai.GenerativeModel('gemini-1.5-flash')
         else:
             self.model = None
 
@@ -20,11 +21,14 @@ class MarketAIAnalyzer:
         # Convert df to string context for AI
         market_context = market_df.to_string(index=False)
         
-        # Format news content
+        # Format news content (Handling nested 'content' from yfinance)
         news_context = "최근 주요 뉴스 헤드라인:\n"
         if news_list:
             for i, n in enumerate(news_list):
-                news_context += f"{i+1}. {n.get('title', 'N/A')} (출처: {n.get('publisher', 'N/A')})\n"
+                content = n.get('content', n) # Fallback if not nested
+                title = content.get('title', 'N/A')
+                publisher = content.get('provider', {}).get('displayName', 'N/A')
+                news_context += f"{i+1}. {title} (출처: {publisher})\n"
         else:
             news_context += "최근 뉴스가 없습니다."
 
