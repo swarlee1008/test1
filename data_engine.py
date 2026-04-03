@@ -65,6 +65,16 @@ class MarketDataEngine:
             print(f"Error fetching historical for {symbol}: {e}")
             return pd.DataFrame()
 
+    def get_market_news(self, symbol="^GSPC", count=5):
+        """Fetch latest news for a given symbol."""
+        try:
+            ticker = yf.Ticker(symbol)
+            news = ticker.news
+            return news[:count] if news else []
+        except Exception as e:
+            print(f"Error fetching news for {symbol}: {e}")
+            return []
+
 if __name__ == "__main__":
     # Test
     engine = MarketDataEngine()

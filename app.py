@@ -129,18 +129,39 @@ if selected_assets:
 
         st.divider()
 
-        # Row 4: AI Analysis Section - 자동 생성
+        # Row 4: 실시간 시장 뉴스 & AI 전문가 브리핑
+        st.subheader("📰 실시간 주요 마켓 뉴스")
+        with st.spinner("최신 뉴스를 가져오는 중..."):
+            # 차트 선택 자산의 뉴스를 우선적으로 가져옴 (없으면 S&P 500)
+            news_list = engine.get_market_news(symbol)
+            if not news_list:
+                news_list = engine.get_market_news("^GSPC")
+            
+        if news_list:
+            for n in news_list:
+                title = n.get('title', '제목 없음')
+                link = n.get('link', '#')
+                publisher = n.get('publisher', '알 수 없음')
+                # 간단한 리스트 형태로 표시
+                st.markdown(f"🔗 [{title}]({link})  \n`출처: {publisher}`")
+        else:
+            st.info("현재 표시할 수 있는 새로운 뉴스가 없습니다.")
+
+        st.divider()
+
+        # Row 5: AI Analysis Section - 자동 생성
         st.subheader("🤖 AI 전문가 시장 브리핑")
         
         if api_key:
             analyzer = MarketAIAnalyzer(api_key=api_key)
-            with st.spinner("Gemini AI가 데이터를 분석하여 리포트를 작성 중입니다..."):
-                report = analyzer.generate_briefing(df)
+            with st.spinner("Gemini AI가 데이터와 뉴스를 분석하여 리포트를 작성 중입니다..."):
+                # 뉴스 데이터를 AI에게도 전달
+                report = analyzer.generate_briefing(df, news_list)
                 
             st.markdown("---")
             st.markdown(report)
             
-            st.info("💡 본 리포트는 AI에 의해 생성되었으며, 최종 투자 결정은 전문가와 상의하십시오.")
+            st.info("💡 본 리포트는 AI에 의해 생성되었으며, 최근 지표와 뉴스 데이터를 통합 분석한 결과입니다.")
         else:
             st.warning("⚠️ AI 분석을 보려면 사이드바에서 Gemini API Key를 입력해 주세요.")
 
