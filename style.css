@@ -1,0 +1,143 @@
+/* Premium Market Briefing CSS */
+
+/* Base Styles */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+html, body, [data-testid="stAppViewContainer"] {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #f8fafc;
+}
+
+/* Glassmorphism Cards */
+div.stMarkdown div[data-testid="stVerticalBlock"] > div:has(div.stMarkdown) {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    margin-bottom: 0.5rem;
+}
+
+div.stMarkdown div[data-testid="stVerticalBlock"] > div:has(div.stMarkdown):hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Header Styling */
+h1 {
+    font-weight: 800 !important;
+    background: linear-gradient(to right, #60a5fa, #a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.05em;
+    padding-bottom: 0.2rem;
+    margin-bottom: 0rem !important;
+}
+
+h2, h3 {
+    font-weight: 600 !important;
+    color: #e2e8f0 !important;
+    margin-top: 0.5rem !important;
+    margin-bottom: 0.5rem !important;
+    font-size: 1.1rem !important;
+}
+
+/* KPI Cards / Metrics */
+[data-testid="stMetricValue"] {
+    font-size: 1.15rem !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+}
+
+[data-testid="stMetricLabel"] {
+    font-size: 0.7rem !important;
+    font-weight: 500 !important;
+    color: #94a3b8 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+[data-testid="stMetricDelta"] {
+    font-size: 0.75rem !important;
+}
+
+/* Static Table (st.table) - no scrollbar */
+[data-testid="stTable"] {
+    width: 100% !important;
+}
+
+[data-testid="stTable"] table {
+    width: 100% !important;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+[data-testid="stTable"] th {
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: #94a3b8 !important;
+    padding: 0.4rem 0.6rem !important;
+    text-align: center !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+[data-testid="stTable"] td {
+    padding: 0.3rem 0.6rem !important;
+    color: #e2e8f0 !important;
+    text-align: center !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+
+
+/* Buttons */
+.stButton > button {
+    background: linear-gradient(to right, #2563eb, #7c3aed) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 0.6rem 1.5rem !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+    transition: all 0.2s ease !important;
+}
+
+.stButton > button:hover {
+    transform: scale(1.02) !important;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* DataFrames / Tables */
+[data-testid="stDataFrame"] {
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Hide Streamlit components for a cleaner look */
+#MainMenu {visibility: hidden;}
+footer {visibility: hidden;}
+header {visibility: hidden;}
+
+/* Custom report sections */
+.report-section {
+    border-left: 4px solid #3b82f6;
+    padding-left: 1rem;
+    margin: 1.5rem 0;
+}
+
+/* Reduce Streamlit internal gaps */
+[data-testid="stVerticalBlock"] > div {
+    padding-top: 0rem !important;
+    padding-bottom: 0rem !important;
+}
+
+hr {
+    margin: 0.5rem 0 !important;
+}
+
+.stSelectbox {
+    margin-top: -10px;
+}

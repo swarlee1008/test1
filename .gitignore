@@ -1,0 +1,32 @@
+.env
+.antigravity/
+.aws/
+.claude/
+.gemini/
+.ms-ad/
+.notebooklm-mcp/
+AppData/
+Application Data/
+Contacts/
+Cookies/
+Documents/
+Downloads/
+Dropbox/
+Favorites/
+Links/
+Local Settings/
+My Documents/
+NTUSER.DAT*
+NetHood/
+OneDrive/
+PrintHood/
+Recent/
+Saved Games/
+Searches/
+SendTo/
+Templates/
+__pycache__/
+ntuser.dat*
+ntuser.ini
+시작 메뉴/
+*.log
