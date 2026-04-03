@@ -139,8 +139,9 @@ if selected_assets:
             
         if news_list:
             for n in news_list:
-                # yfinance 뉴스 구조: n['content']['title'], n['content']['canonicalUrl']...
-                content = n.get('content', n) # 중첩 구조 대비
+                # yfinance 뉴스 구조: n['finance']['content']['title']... 로 중첩됨
+                # 중첩 구조 대비: finance -> content -> title 순으로 탐색
+                content = n.get('finance', {}).get('content', n.get('content', n))
                 title = content.get('title', '제목 없음')
                 link = content.get('canonicalUrl', {}).get('url', n.get('link', '#'))
                 publisher = content.get('provider', {}).get('displayName', '알 수 없음')

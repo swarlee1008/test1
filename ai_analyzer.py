@@ -8,8 +8,8 @@ class MarketAIAnalyzer:
         self.api_key = api_key or os.getenv("GEMINI_API_KEY")
         if self.api_key:
             genai.configure(api_key=self.api_key)
-            # Use gemini-1.5-flash for better free tier availability
-            self.model = genai.GenerativeModel('gemini-1.5-flash')
+            # Use gemini-1.5-flash-latest for better compatibility
+            self.model = genai.GenerativeModel('gemini-1.5-flash-latest')
         else:
             self.model = None
 
@@ -21,11 +21,12 @@ class MarketAIAnalyzer:
         # Convert df to string context for AI
         market_context = market_df.to_string(index=False)
         
-        # Format news content (Handling nested 'content' from yfinance)
+        # Format news content (Handling nested 'finance' -> 'content' from yfinance)
         news_context = "최근 주요 뉴스 헤드라인:\n"
         if news_list:
             for i, n in enumerate(news_list):
-                content = n.get('content', n) # Fallback if not nested
+                # Try n['finance']['content'] then fallback
+                content = n.get('finance', {}).get('content', n.get('content', n))
                 title = content.get('title', 'N/A')
                 publisher = content.get('provider', {}).get('displayName', 'N/A')
                 news_context += f"{i+1}. {title} (출처: {publisher})\n"
